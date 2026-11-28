@@ -8,7 +8,7 @@ web-server:
   # Optional CDN base for /items icons, without a trailing slash.
   # Empty keeps the local /items path. Example jsDelivr URL:
   # https://cdn.jsdelivr.net/gh/lighscent/ModPanel@v0.3.1-icons/src/main/resources/assets/minecraft
-  item-icons-url: ""
+  item-icons-url: "https://cdn.jsdelivr.net/gh/lighscent/ModPanel@v0.3.1-icons/src/main/resources/assets/minecraft"
   connection-limit:
     enabled: true
     window-seconds: 60
@@ -20,8 +20,6 @@ web-server:
     max-attempts: 5
     window-seconds: 300
 
-# Extra IPs allowed to access the web panel, on top of the database whitelist
-# managed with /mp web whitelist. Set enabled to false to accept every IP.
 ip-whitelist-enabled: true
 ip-whitelist: []
 
