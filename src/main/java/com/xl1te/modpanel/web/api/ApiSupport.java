@@ -81,9 +81,29 @@ public class ApiSupport {
     }
 
     public static UUID tryParseUuid(String value) {
+        if (value == null) {
+            return null;
+        }
         try {
             return UUID.fromString(value);
         } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Entier d'un champ JSON : Gson désérialise les nombres en Double, donc un
+     * {@code "id": 7} arrive en 7.0. Accepte aussi la forme chaîne historique.
+     * Renvoie null pour une valeur absente ou non entière.
+     */
+    public static Integer asInt(Object value) {
+        if (value instanceof Number number) {
+            double asDouble = number.doubleValue();
+            return asDouble == Math.rint(asDouble) ? number.intValue() : null;
+        }
+        try {
+            return Integer.parseInt(String.valueOf(value));
+        } catch (NumberFormatException e) {
             return null;
         }
     }

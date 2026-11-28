@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'jacoco'
     id 'com.gradleup.shadow' version '9.6.1'
 }
 
@@ -27,6 +28,18 @@ dependencies {
     implementation 'com.google.zxing:core:3.5.4'
     implementation 'com.google.zxing:javase:3.5.4'
     implementation 'org.mariadb.jdbc:mariadb-java-client:4.0.0'
+
+    // Tests only: mirrors of the compileOnly libs above (versions must match) + JUnit/Mockito.
+    testImplementation platform('org.junit:junit-bom:5.14.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.23.0'
+    testImplementation 'org.spigotmc:spigot-api:1.19-R0.1-SNAPSHOT'
+    testImplementation 'com.h2database:h2:2.5.252'
+    testImplementation 'com.google.code.gson:gson:2.15.0'
+    testImplementation 'io.javalin:javalin:7.2.4'
+    testImplementation 'net.dv8tion:JDA:6.7.0'
+    testImplementation 'com.zaxxer:HikariCP:7.1.0'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -86,4 +99,31 @@ tasks.named('shadowJar') {
 
 tasks.named('build') {
     dependsOn tasks.named('shadowJar')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
+    // Opt-in isolation check: ./gradlew test -PparallelTests
+    if (project.hasProperty('parallelTests')) {
+        systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
+        systemProperty 'junit.jupiter.execution.parallel.mode.default', 'concurrent'
+        systemProperty 'junit.jupiter.execution.parallel.mode.classes.default', 'concurrent'
+    }
+    finalizedBy 'jacocoTestReport'
+}
+
+jacoco {
+    toolVersion = '0.8.15'
+}
+
+tasks.named('jacocoTestReport') {
+    dependsOn tasks.named('test')
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }

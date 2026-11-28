@@ -15,9 +15,18 @@ public class SessionManager {
 
     public static final String SESSION_COOKIE = "modpanel_session";
 
+    private final long sessionTtlMs;
     private final ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Set<String>> tokensByUser = new ConcurrentHashMap<>();
     private ScheduledExecutorService purger;
+
+    public SessionManager() {
+        this(SESSION_TTL_MS);
+    }
+
+    SessionManager(long sessionTtlMs) {
+        this.sessionTtlMs = sessionTtlMs;
+    }
 
     public synchronized void start() {
         if (purger != null)
@@ -50,7 +59,7 @@ public class SessionManager {
         Session s = sessions.get(token);
         if (s == null)
             return null;
-        if (System.currentTimeMillis() - s.createdAt > SESSION_TTL_MS) {
+        if (System.currentTimeMillis() - s.createdAt > sessionTtlMs) {
             sessions.remove(token, s);
             removeTokenFromIndex(s.username(), token);
             return null;
@@ -106,7 +115,7 @@ public class SessionManager {
     void purgeExpired() {
         long now = System.currentTimeMillis();
         sessions.forEach((token, s) -> {
-            if (now - s.createdAt > SESSION_TTL_MS) {
+            if (now - s.createdAt > sessionTtlMs) {
                 sessions.remove(token, s);
                 removeTokenFromIndex(s.username(), token);
             }

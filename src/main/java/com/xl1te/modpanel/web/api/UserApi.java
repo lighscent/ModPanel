@@ -88,10 +88,8 @@ public class UserApi {
 
     public void handleUserUpdate(Context ctx) throws Exception {
         Map<String, Object> body = support.jsonBody(ctx);
-        int id;
-        try {
-            id = Integer.parseInt(String.valueOf(body.get("id")));
-        } catch (NumberFormatException e) {
+        Integer id = ApiSupport.asInt(body.get("id"));
+        if (id == null) {
             ApiSupport.error(ctx, 400, "Invalid user id");
             return;
         }
@@ -155,10 +153,8 @@ public class UserApi {
 
     public void handlePermissions(Context ctx) throws Exception {
         Map<String, Object> body = support.jsonBody(ctx);
-        int userId;
-        try {
-            userId = Integer.parseInt(String.valueOf(body.get("userId")));
-        } catch (NumberFormatException e) {
+        Integer userId = ApiSupport.asInt(body.get("userId"));
+        if (userId == null) {
             ApiSupport.error(ctx, 400, "Invalid userId");
             return;
         }
