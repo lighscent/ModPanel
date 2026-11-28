@@ -1,0 +1,23 @@
+{
+  "name": "minecraft-assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Render the complete Minecraft Java 26.3 block and item catalog with minecraft-library/asset-renderer.",
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "render": "node src/cli.js render",
+    "render:blocks": "node src/cli.js render --category blocks",
+    "render:items": "node src/cli.js render --category items",
+    "render:variants": "node src/cli.js render --category variants",
+    "verify": "node src/cli.js verify",
+    "sync": "node src/cli.js sync",
+    "export": "node src/cli.js export",
+    "catalog": "node src/cli.js catalog",
+    "compat": "node scripts/update-compat.js",
+    "test": "node --test test/*.test.js"
+  }
+}

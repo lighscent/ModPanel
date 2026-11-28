@@ -5,6 +5,10 @@ web-server:
   port: 9999
   proxy-mode: false
   ip-privacy: true
+  # Optional CDN base for /items icons, without a trailing slash.
+  # Empty keeps the local /items path. Example jsDelivr URL:
+  # https://cdn.jsdelivr.net/gh/lighscent/ModPanel@v0.3.1-icons/src/main/resources/assets/minecraft
+  item-icons-url: ""
   connection-limit:
     enabled: true
     window-seconds: 60

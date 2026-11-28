@@ -48,6 +48,25 @@ export const ui = {
   effect: 'mr-1 mt-1 inline-flex items-center rounded-md border border-line bg-white/5 px-1.5 py-0.5 text-[11px] text-dim'
 };
 
+let itemIconsBase = '/items';
+
+/** Optional CDN base for item icons, from web-server.item-icons-url. */
+export async function loadItemIconsUrl() {
+  try {
+    const res = await fetch('/api/config');
+    if (!res.ok) return;
+    const config = await res.json();
+    const configured = String(config.itemIconsUrl || '').trim().replace(/\/+$/, '');
+    if (configured) itemIconsBase = configured;
+  } catch (e) {
+    // Keep the local /items fallback.
+  }
+}
+
+export function itemIconUrl(type) {
+  return `${itemIconsBase}/${String(type).toLowerCase()}.png`;
+}
+
 export function escapeHtml(str) {
   if (!str) return '';
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

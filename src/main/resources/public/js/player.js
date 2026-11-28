@@ -1,4 +1,4 @@
-import { ui, escapeHtml, apiFetch, setTitle, initLive } from './common.js';
+import { ui, escapeHtml, apiFetch, setTitle, initLive, loadItemIconsUrl, itemIconUrl } from './common.js';
 
 const ARMOR_ORDER = ['helmet', 'chestplate', 'leggings', 'boots'];
 const ARMOR_LABELS = { helmet: 'Helmet', chestplate: 'Chestplate', leggings: 'Leggings', boots: 'Boots' };
@@ -27,8 +27,9 @@ function slotMarkup(item, key, label) {
 function slotInner(item) {
   const name = item.displayName ? stripColors(item.displayName) : prettyName(item.type);
   const count = item.amount > 1 ? `<span class="${ui.itemCount}">${item.amount}</span>` : '';
-  return `<img class="${ui.invImg}" src="/items/${item.type.toLowerCase()}.png" alt="${escapeHtml(name)}"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+  const local = `/items/${item.type.toLowerCase()}.png`;
+  return `<img class="${ui.invImg}" src="${escapeHtml(itemIconUrl(item.type))}" data-fallback="${escapeHtml(local)}" alt="${escapeHtml(name)}"
+      onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.style.display='none';this.nextElementSibling.style.display='flex'}" />
     <i class="fas fa-cube text-[15px] text-muted" style="display:none"></i>${count}`;
 }
 
@@ -281,6 +282,7 @@ async function loadPlayer() {
 }
 
 export async function init() {
+  await loadItemIconsUrl();
   watchedName = detailPlayerName();
   initLive({
     onInventory: (changed) => {

@@ -1,0 +1,6 @@
+node_modules/
+cache/
+output/
+java-bridge/build/
+java-bridge/.gradle/
+*.log

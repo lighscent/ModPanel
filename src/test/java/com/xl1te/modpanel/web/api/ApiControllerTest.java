@@ -322,16 +322,26 @@ class ApiControllerTest {
     }
 
     @Test
+    void configEndpointReturnsTheItemIconsBase() {
+        FakeHttpContext http = request("/api/config", session("admin", Set.of(), true));
+
+        controller.handle(http.ctx());
+
+        assertEquals(200, http.status());
+        assertEquals("", JsonParser.parseString(http.body()).getAsJsonObject().get("itemIconsUrl").getAsString());
+    }
+
+    @Test
     void everyApiEndpointIsRegisteredExactlyOnce() {
         RoutesConfig routes = mock(RoutesConfig.class);
 
         controller.registerApiRoutes(routes);
 
         ArgumentCaptor<String> paths = ArgumentCaptor.forClass(String.class);
-        verify(routes, times(13)).addHttpHandler(any(HandlerType.class), paths.capture(), any(Handler.class));
+        verify(routes, times(14)).addHttpHandler(any(HandlerType.class), paths.capture(), any(Handler.class));
         assertEquals(Set.of(
                 "/api/auth/login", "/api/auth/logout", "/api/auth/password", "/api/auth/session",
-                "/api/stats", "/api/players", "/api/players/detail",
+                "/api/config", "/api/stats", "/api/players", "/api/players/detail",
                 "/api/users", "/api/users/create", "/api/users/update", "/api/users/delete",
                 "/api/permissions", "/api/whitelist"), new HashSet<>(paths.getAllValues()));
     }

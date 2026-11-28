@@ -47,12 +47,16 @@ public class ApiController implements Handler {
         GameApi game = new GameApi(plugin, support);
         UserApi users = new UserApi(plugin, sessionManager, support);
         WhitelistApi whitelist = new WhitelistApi(plugin, support);
+        String configuredItemIconsUrl = plugin.getConfig().getString("web-server.item-icons-url");
+        String itemIconsUrl = configuredItemIconsUrl == null ? "" : configuredItemIconsUrl.trim();
 
         this.apiEndpoints = List.of(
                 new ApiEndpoint(HandlerType.POST, "/api/auth/login", false, null, auth::handleLogin),
                 new ApiEndpoint(HandlerType.POST, "/api/auth/logout", false, null, auth::handleLogout),
                 new ApiEndpoint(HandlerType.POST, "/api/auth/password", false, null, auth::handlePasswordChange),
                 new ApiEndpoint(HandlerType.GET, "/api/auth/session", true, null, auth::handleSession),
+                new ApiEndpoint(HandlerType.GET, "/api/config", true, null,
+                        ctx -> ctx.result(support.gson().toJson(Map.of("itemIconsUrl", itemIconsUrl)))),
                 new ApiEndpoint(HandlerType.GET, "/api/stats", true, "modpanel.stats", game::handleStats),
                 new ApiEndpoint(HandlerType.GET, "/api/players", true, "modpanel.players", game::handlePlayers),
                 new ApiEndpoint(HandlerType.GET, "/api/players/detail", true, "modpanel.player.detail",

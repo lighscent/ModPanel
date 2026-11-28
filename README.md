@@ -29,6 +29,7 @@ The configuration file `config.yml` allows you to manage the web server settings
 web-server:
   port: 9999                   # Web server port
   proxy-mode: false            # Trust X-Forwarded-For (behind a reverse proxy)
+  item-icons-url: ""           # Optional CDN base for /items icons, no trailing slash
 ip-whitelist-enabled: true     # Enable IP whitelist
 ip-whitelist:                  # Extra allowed IP addresses
   - "127.0.0.1"
