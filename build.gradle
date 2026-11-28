@@ -8,6 +8,9 @@ group = 'com.xl1te'
 version = '0.3.1'
 description = 'A powerful moderation panel for your Minecraft server.'
 
+// ./gradlew shadowJar -PnoImages -> jar without the bundled /items icons.
+def noImages = project.hasProperty('noImages')
+
 repositories {
     maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
     mavenCentral()
@@ -86,6 +89,10 @@ tasks.register('tailwindBuild', Exec) {
 sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/tailwind'))
 tasks.named('processResources') {
     dependsOn 'tailwindBuild'
+    inputs.property('noImages', noImages)
+    if (noImages) {
+        exclude 'assets/minecraft/**'
+    }
 }
 
 tasks.named('jar') {
@@ -93,7 +100,7 @@ tasks.named('jar') {
 }
 
 tasks.named('shadowJar') {
-    archiveClassifier = ''
+    archiveClassifier = noImages ? 'lite' : ''
     relocate 'org.bstats', 'com.xl1te.modpanel.bstats'
 }
 

@@ -35,6 +35,26 @@ ip-whitelist:                  # Extra allowed IP addresses
   - "127.0.0.1"
 ```
 
+## Builds
+
+GitHub Actions (`.github/workflows/build.yml`) builds only when the project version changes. Bump
+`version` in both `build.gradle` and `src/main/resources/plugin.yml`, then push to `prod`; the
+workflow validates that the two versions match and skips the build otherwise. Use **Run workflow**
+to force a build of the current version.
+
+Each run produces two artifacts:
+
+- `modpanel-<version>.jar` — the normal jar with the 1,809 local icons (~52 MB).
+- `modpanel-<version>-lite.jar` — the same plugin without `assets/minecraft` (~2.7 MB). It
+  relies on `web-server.item-icons-url` (jsDelivr) or a reverse proxy for `/items`.
+
+Local equivalents:
+
+```bash
+./gradlew build
+./gradlew shadowJar -PnoImages
+```
+
 ## Commands
 The following commands are available for server administrators:
 
