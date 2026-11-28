@@ -15,11 +15,7 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/**
- * Contexte Javalin simulé : enregistre ce que le handler écrit (statut, corps,
- * en-têtes) sans démarrer Jetty. Le JSON est parsé par le Gson de production,
- * donc les handlers voient les vrais types (Boolean, Integer...).
- */
+/** Mocked Javalin context that records the handler response; JSON is parsed with the production Gson. */
 public final class FakeHttpContext {
 
     private final Context ctx;
@@ -90,7 +86,6 @@ public final class FakeHttpContext {
         return this;
     }
 
-    /** En-tête de requête (Authorization, X-Forwarded-For...). */
     public FakeHttpContext requestHeader(String name, String value) {
         requestHeaders.put(name, value);
         return this;

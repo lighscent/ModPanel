@@ -14,13 +14,11 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/** Petites fabriques partagées par les tests (plugin, logger). */
 public final class TestSupport {
 
     private TestSupport() {
     }
 
-    /** Logger muet qui laisse passer les messages tels quels. */
     public static BestLogger logger() {
         BestLogger logger = mock(BestLogger.class);
         when(logger.processMessage(anyString())).thenAnswer(invocation -> invocation.getArgument(0));
@@ -36,7 +34,6 @@ public final class TestSupport {
         return plugin;
     }
 
-    /** Exécuteur de commande qui collecte les messages envoyés. */
     public static CommandSender recordingSender(List<String> messages) {
         CommandSender sender = mock(CommandSender.class);
         when(sender.getName()).thenReturn("tester");

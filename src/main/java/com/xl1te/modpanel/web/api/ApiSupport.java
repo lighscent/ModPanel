@@ -91,11 +91,7 @@ public class ApiSupport {
         }
     }
 
-    /**
-     * Entier d'un champ JSON : Gson désérialise les nombres en Double, donc un
-     * {@code "id": 7} arrive en 7.0. Accepte aussi la forme chaîne historique.
-     * Renvoie null pour une valeur absente ou non entière.
-     */
+    /** JSON integer: Gson parses {@code 7} as a Double, and legacy clients send strings. */
     public static Integer asInt(Object value) {
         if (value instanceof Number number) {
             double asDouble = number.doubleValue();

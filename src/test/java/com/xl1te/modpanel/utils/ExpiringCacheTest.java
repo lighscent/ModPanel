@@ -62,6 +62,5 @@ class ExpiringCacheTest {
         Thread.sleep(2);
 
         assertNull(cache.get("ip"));
-        assertNull(cache.get("ip"), "l'entrée expirée est retirée du cache");
     }
 }

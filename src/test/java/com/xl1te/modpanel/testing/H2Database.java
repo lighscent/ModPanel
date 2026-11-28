@@ -17,10 +17,7 @@ import java.util.stream.Stream;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/**
- * DatabaseManager réel sur une base H2 fichier isolée (répertoire temporaire
- * unique par classe de test). Aucun serveur ni accès réseau.
- */
+/** Real DatabaseManager on a file H2 database in a unique temp directory; no server or network. */
 public final class H2Database implements AutoCloseable {
 
     public final Main plugin;
@@ -47,8 +44,10 @@ public final class H2Database implements AutoCloseable {
 
         DatabaseManager database = new DatabaseManager(plugin, new BestLogger(plugin));
         database.initialize();
-        try (Connection ignored = database.getConnection()) {
-            // échoue vite si initialize() a avalé l'erreur
+        try (Connection connection = database.getConnection()) {
+            if (!connection.isValid(5)) {
+                throw new IllegalStateException("H2 test database is not usable");
+            }
         }
         return new H2Database(plugin, database, directory);
     }
@@ -61,7 +60,7 @@ public final class H2Database implements AutoCloseable {
                 try {
                     Files.deleteIfExists(path);
                 } catch (IOException ignored) {
-                    // nettoyage au mieux : un fichier verrouillé ne doit pas faire échouer la suite
+                    // best-effort cleanup: a locked file must not fail the suite
                 }
             });
         } catch (IOException ignored) {

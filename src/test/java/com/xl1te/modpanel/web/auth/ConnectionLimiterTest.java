@@ -53,11 +53,11 @@ class ConnectionLimiterTest {
         ConnectionLimiter limiter = new ConnectionLimiter(true, 2, 60, 0, 2);
         String ip = "10.0.0.7";
 
-        assertDoesNotThrow(() -> limiter.checkConnection(ip)); // 1re fenêtre, 1re requête
+        assertDoesNotThrow(() -> limiter.checkConnection(ip));
         IPBanException firstBan = assertThrows(IPBanException.class, () -> limiter.checkConnection(ip));
         assertFalse(firstBan.isPermanent());
 
-        assertDoesNotThrow(() -> limiter.checkConnection(ip)); // le ban de durée 0 est expiré
+        assertDoesNotThrow(() -> limiter.checkConnection(ip));
         IPBanException secondBan = assertThrows(IPBanException.class, () -> limiter.checkConnection(ip));
         assertTrue(secondBan.isPermanent());
         assertTrue(secondBan.getMessage().contains("permanently banned"));

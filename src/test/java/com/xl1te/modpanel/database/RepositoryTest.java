@@ -27,10 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Intégration réelle des repositories sur H2 (même schéma que la production).
- * Données uniques par test : les tests sont indépendants et parallélisables.
- */
+/** Real repository integration on H2; unique data per test keeps them parallel-safe. */
 class RepositoryTest {
 
     private static H2Database h2;
@@ -158,7 +155,7 @@ class RepositoryTest {
         assertFalse(users.isPasswordChangeRequired(id));
 
         users.setPasswordChangeRequired(id);
-        users.setPasswordChangeRequired(id); // doublon silencieux
+        users.setPasswordChangeRequired(id);
         assertTrue(users.isPasswordChangeRequired(id));
 
         users.clearPasswordChangeRequired(id);
