@@ -137,6 +137,26 @@ export function applySessionUser() {
   if (avatar) avatar.textContent = avatarInitial(sessionUsername);
 }
 
+/* ========== SHELL FOOTER ========== */
+const FOOTER_LINKS = [
+  { label: 'GitHub', icon: 'fa-brands fa-github', href: 'https://github.com/lighscent/ModPanel' },
+  { label: 'Modrinth', icon: 'fa-solid fa-cube', href: 'https://modrinth.com/plugin/modpanel' },
+  { label: 'Discord', icon: 'fa-brands fa-discord', href: 'https://discord.gg/YmA88jc7GF' }
+];
+
+/** Fills the [data-footer] placeholder of the current page (once per body swap). */
+export function mountFooter() {
+  const placeholder = document.querySelector('[data-footer]');
+  if (!placeholder) return;
+  const links = FOOTER_LINKS.map((l) =>
+    `<a class="inline-flex items-center gap-1.5 transition-colors hover:text-ink" href="${l.href}" target="_blank" rel="noopener noreferrer"><i class="${l.icon} text-[12px]"></i> ${l.label}</a>`
+  ).join('');
+  placeholder.outerHTML = `<footer class="flex h-10 shrink-0 items-center justify-between border-t border-line px-4 text-xs text-muted sm:px-6">
+      <span>ModPanel</span>
+      <div class="flex items-center gap-4">${links}</div>
+    </footer>`;
+}
+
 /* ========== LIVE (WebSocket) ========== */
 let liveSocket = null;
 let liveConnected = false;

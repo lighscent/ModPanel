@@ -1,6 +1,6 @@
 /* AJAX navigation: swaps <body> content, runs the matching page module. */
 
-import { loadSessionUser, applySessionUser, initLive } from './common.js';
+import { loadSessionUser, applySessionUser, mountFooter, initLive } from './common.js';
 
 const ROUTES = [
   { test: (p) => p === '/dashboard', module: '/js/dashboard.js' },
@@ -64,6 +64,7 @@ export async function navigate(path, push = true) {
   document.body.innerHTML = sourceBody.innerHTML;
   document.body.className = sourceBody.className;
   applySessionUser();
+  mountFooter();
   window.scrollTo(0, 0);
   await mount(path);
 }
@@ -95,5 +96,6 @@ window.addEventListener('popstate', () => {
 /* Boot: page loaded normally, mount its module. */
 window.addEventListener('DOMContentLoaded', async () => {
   await loadSessionUser();
+  mountFooter();
   await mount(location.pathname);
 });
