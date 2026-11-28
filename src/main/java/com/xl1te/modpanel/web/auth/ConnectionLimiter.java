@@ -3,9 +3,8 @@ package com.xl1te.modpanel.web.auth;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Limiteur de connexions par IP, entièrement en mémoire : aucune lecture ni
- * écriture en base sur le chemin des requêtes. Fenêtre fixe, bannissement
- * temporaire puis permanent au-delà du seuil.
+ * In-memory connection limiter per IP: no database reads or writes on the request
+ * path. Fixed window, temporary ban, then permanent past the threshold.
  */
 public class ConnectionLimiter {
 

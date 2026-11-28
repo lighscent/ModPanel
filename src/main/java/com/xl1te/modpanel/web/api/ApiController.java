@@ -17,9 +17,9 @@ import java.util.Map;
 import java.util.concurrent.TimeoutException;
 
 /**
- * Table de routage de l'API : ajouter un endpoint = ajouter une ligne.
- * Auth de session, permissions et mapping d'erreurs sont centralisés ici ;
- * le métier est réparti dans AuthApi, GameApi, UserApi et WhitelistApi.
+ * API routing table: adding an endpoint means adding one row.
+ * Session auth, permissions and error mapping live here; handlers live in
+ * AuthApi, GameApi, UserApi and WhitelistApi.
  */
 public class ApiController implements Handler {
 

@@ -18,8 +18,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 /**
- * Dépendances et helpers partagés par les handlers de l'API web : parsing JSON,
- * validation, pont vers le thread principal Bukkit, réponses JSON.
+ * Dependencies and helpers shared by the API handlers: JSON parsing, validation,
+ * Bukkit main-thread bridge and JSON responses.
  */
 public class ApiSupport {
 
@@ -27,15 +27,15 @@ public class ApiSupport {
     public static final String FIELD_PASSWORD = "password";
     public static final String SESSION_ATTRIBUTE = "session";
 
-    // Bornes alignées sur le schéma (users.username VARCHAR(50), role VARCHAR(20),
-    // user_permissions.permission VARCHAR(100)) + garde-fou mot de passe.
+    // Limits match the schema (users.username VARCHAR(50), role VARCHAR(20),
+    // user_permissions.permission VARCHAR(100)) plus a password guard.
     public static final Pattern USERNAME_PATTERN = Pattern.compile("[A-Za-z0-9_.-]{3,50}");
     public static final Pattern ROLE_PATTERN = Pattern.compile("[A-Za-z0-9_-]{1,20}");
     public static final Pattern PERMISSION_PATTERN = Pattern.compile("[A-Za-z0-9._*-]{1,100}");
     public static final int MAX_PASSWORD_LEN = 128;
     public static final int MAX_LOGIN_NAME_LEN = 50;
 
-    /** Délai max d'attente du thread principal (collecte Bukkit). */
+    /** Max wait for the Bukkit main thread. */
     private static final long SYNC_TIMEOUT_SECONDS = 5;
 
     private static final Type BODY_TYPE = new TypeToken<Map<String, Object>>() {
@@ -62,8 +62,8 @@ public class ApiSupport {
     }
 
     /**
-     * Corps JSON de la requête. Corps absent ou invalide → map vide, pour que les
-     * handlers répondent 400 au lieu de 500.
+     * Request JSON body. A missing or invalid body becomes an empty map so handlers
+     * answer 400 instead of 500.
      */
     public Map<String, Object> jsonBody(Context ctx) {
         try {
@@ -74,7 +74,7 @@ public class ApiSupport {
         }
     }
 
-    /** Valeur string d'un champ JSON, ou null si absent/nul. */
+    /** String value of a JSON field, or null when absent/null. */
     public static String str(Map<String, Object> body, String key) {
         Object value = body.get(key);
         return value == null ? null : value.toString();
@@ -105,9 +105,9 @@ public class ApiSupport {
     }
 
     /**
-     * Exécute la collecte sur le thread principal Bukkit et attend le résultat.
-     * L'API Bukkit n'est pas thread-safe : les handlers Javalin tournent sur des
-     * threads Jetty et ne doivent jamais toucher joueurs, mondes ou inventaires.
+     * Runs the collection on the Bukkit main thread and waits for the result.
+     * Bukkit's API is not thread-safe: Javalin handlers run on Jetty threads and must
+     * never touch players, worlds or inventories.
      */
     public <T> T callSync(Callable<T> task) throws Exception {
         Future<T> future = plugin.getServer().getScheduler().callSyncMethod(plugin, task);
@@ -135,7 +135,7 @@ public class ApiSupport {
         }
     }
 
-    /** Contrôle sur le snapshot de session (rôle, permissions) : 0 requête DB. */
+    /** Checks the session snapshot (role, permissions): zero DB queries. */
     public static boolean hasPermission(Session session, String permission) {
         if (!session.enabled()) {
             return false;

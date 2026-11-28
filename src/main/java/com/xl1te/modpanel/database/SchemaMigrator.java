@@ -7,11 +7,10 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * Migrations de schéma idempotentes, dialect-agnostic (H2 et MariaDB/MySQL).
- * {@code CREATE TABLE IF NOT EXISTS} ignore les changements de colonnes sur les bases
- * existantes : toute évolution de schéma passe donc par une migration versionnée ici,
- * enregistrée dans la table {@code schema_version}. Les migrations déjà appliquées ne
- * sont jamais modifiées.
+ * Idempotent, dialect-agnostic schema migrations (H2 and MariaDB/MySQL).
+ * {@code CREATE TABLE IF NOT EXISTS} ignores column changes on existing databases, so
+ * every schema change goes through a versioned migration here, recorded in
+ * {@code schema_version}. Applied migrations are never edited.
  */
 public class SchemaMigrator {
 
@@ -44,7 +43,7 @@ public class SchemaMigrator {
 
     private void applyMigration(Connection conn, int version) throws SQLException {
         switch (version) {
-            // Figée : miroir de createTables() à la version 1. Ne jamais modifier.
+            // Frozen: mirrors createTables() at version 1. Never edit.
             case 1 -> exec(conn,
                     "CREATE TABLE IF NOT EXISTS password_change_required ("
                     + "user_id INT PRIMARY KEY, "

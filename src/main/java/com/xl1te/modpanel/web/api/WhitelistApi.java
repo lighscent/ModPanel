@@ -4,7 +4,7 @@ import com.xl1te.modpanel.Main;
 import com.xl1te.modpanel.database.repository.WebWhitelistRepository;
 import io.javalin.http.Context;
 
-/** Endpoint de lecture de la whitelist web. */
+/** Read endpoint for the web IP whitelist. */
 public class WhitelistApi {
 
     private final WebWhitelistRepository whitelist;

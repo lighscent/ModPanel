@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Endpoints d'administration : comptes du panneau et permissions. */
+/** Admin endpoints: panel accounts and permissions. */
 public class UserApi {
 
     private final UserRepository users;
@@ -126,14 +126,14 @@ public class UserApi {
         users.update(new User(id, user.getUsername(), passwordHash, role, enabled, user.getCreatedAt(),
                 user.getLastLogin()));
         if (newPassword != null) {
-            // Mot de passe imposé par un tiers : à changer au prochain login.
+            // Password set by an admin: must change on next login.
             users.setPasswordChangeRequired(id);
         }
         if (newPassword != null || !enabled) {
-            // Sessions existantes révoquées : mot de passe changé ou compte désactivé.
+            // Existing sessions revoked: password changed or account disabled.
             sessionManager.removeSessionsForUser(user.getUsername());
         }
-        // Rôle/permissions modifiés sans déconnexion : recharge le snapshot (no-op si révoqué).
+        // Role/permissions changed without logout: refresh the snapshot (no-op if revoked).
         sessionManager.refreshUserSessions(user.getUsername(), id, role,
                 permissions.getPermissions(id), enabled);
         ApiSupport.ok(ctx);
@@ -181,7 +181,7 @@ public class UserApi {
             case "grant" -> permissions.grant(userId, permission);
             case "revoke" -> permissions.revoke(userId, permission);
         }
-        // Permissions modifiées : recharge le snapshot des sessions actives.
+        // Permissions changed: refresh the snapshot of active sessions.
         sessionManager.refreshUserSessions(target.getUsername(), target.getId(), target.getRole(),
                 permissions.getPermissions(target.getId()), target.isEnabled());
         ApiSupport.ok(ctx);

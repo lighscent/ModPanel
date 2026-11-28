@@ -63,8 +63,8 @@ public class WebServer {
                     staticFileConfig.location = Location.CLASSPATH;
                 });
                 config.http.defaultContentType = "application/json";
-                // Le startup-watcher de Javalin démarre un Thread sans nom que app.stop()
-                // n'arrête pas : fuite de classloader au unload/reload. Inutile ici.
+                // Javalin's startup watcher starts an unnamed Thread that app.stop()
+                // does not stop: classloader leak on unload/reload. Not needed here.
                 config.startup.startupWatcherEnabled = false;
 
                 RoutesConfig routes = config.routes;
@@ -84,8 +84,8 @@ public class WebServer {
                 });
 
                 routes.get("/", ctx -> ctx.redirect("/index"));
-                // /dashboard, /players, /users et /whitelist sont servis par /{page} :
-                // un fichier public/html/<page>.html par page.
+                // /dashboard, /players, /users and /whitelist are served by /{page}:
+                // one public/html/<page>.html file per page.
                 routes.get("/favicon.ico", ctx -> {
                     java.io.InputStream is = getClass().getClassLoader().getResourceAsStream("public/img/favicon.ico");
                     if (is != null) {

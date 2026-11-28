@@ -9,9 +9,9 @@ import io.javalin.websocket.WsConnectContext;
 import io.javalin.websocket.WsErrorContext;
 
 /**
- * Cycle de vie du socket live (/api/live). Auth via le cookie de session
- * HttpOnly (envoyé automatiquement lors du handshake) + permission
- * {@code modpanel.players}, comme l'endpoint REST équivalent.
+ * Live socket lifecycle (/api/live). Auth uses the HttpOnly session cookie,
+ * sent automatically during the handshake, plus the modpanel.players permission,
+ * like the REST endpoint.
  */
 public class LiveApi {
 
@@ -46,7 +46,7 @@ public class LiveApi {
 
     public void handleError(WsErrorContext ctx) {
         hub.remove(ctx.sessionId());
-        // Pendant l'arrêt, Jetty coupe les sockets : bruit normal, pas une erreur.
+        // During shutdown Jetty drops sockets: normal noise, not an error.
         if (!hub.isClosing() && ctx.error() != null && ctx.error().getMessage() != null) {
             logger.warning("Live socket error: " + ctx.error().getMessage());
         }

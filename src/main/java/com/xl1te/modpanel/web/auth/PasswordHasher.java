@@ -14,6 +14,6 @@ public class PasswordHasher {
         return BCrypt.verifyer().verify(password.toCharArray(), hash).verified;
     }
 
-    /** Hash factice : vérifié pour les pseudos inconnus afin d'uniformiser le temps de réponse. */
+    /** Fake hash verified for unknown usernames to equalize response time. */
     public static final String DUMMY_HASH = hash("modpanel.invalid.login.dummy");
 }

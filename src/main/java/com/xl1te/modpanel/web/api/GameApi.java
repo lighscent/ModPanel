@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Endpoints de lecture du serveur et des joueurs (collecte sur le thread principal). */
+/** Read-only server and player endpoints; collection runs on the main thread. */
 public class GameApi {
 
     private final Main plugin;

@@ -54,7 +54,7 @@ export async function navigate(path, push = true) {
   const sourceBody = doc.body;
   const sourceMain = doc.querySelector('main');
   if (!sourceBody || !sourceMain) {
-    // Redirection (login) ou page inattendue : rechargement classique.
+    // Redirect (login) or unexpected page: full reload.
     window.location.href = path;
     return;
   }

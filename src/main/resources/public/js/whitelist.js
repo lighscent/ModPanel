@@ -1,5 +1,3 @@
-/* IP whitelist page. */
-
 import { ui, escapeHtml, apiFetch } from './common.js';
 
 async function loadWhitelist() {

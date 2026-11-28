@@ -3,8 +3,8 @@ package com.xl1te.modpanel.web.auth;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Limiteur de tentatives de connexion, en mémoire, par IP + pseudo.
- * Fenêtre fixe : au-delà de maxAttempts échecs, 429 jusqu'à expiration.
+ * In-memory login attempt limiter per IP + username.
+ * Fixed window: past maxAttempts failures, 429 until it expires.
  */
 public class LoginRateLimiter {
 

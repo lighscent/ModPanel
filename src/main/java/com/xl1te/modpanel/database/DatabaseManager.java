@@ -145,8 +145,8 @@ public class DatabaseManager {
     public Dialect getDialect() { return dialect; }
 
     /**
-     * Vrai si l'exception est une violation de clé unique/doublon (et rien d'autre :
-     * pas une violation de FK). Codes relevés : 1062 côté MariaDB/MySQL, 23505 côté H2.
+     * True for a unique/duplicate-key violation and nothing else (not a FK
+     * violation). Codes: 1062 on MariaDB/MySQL, 23505 on H2.
      */
     public static boolean isDuplicateKey(SQLException e) {
         if (e == null) return false;

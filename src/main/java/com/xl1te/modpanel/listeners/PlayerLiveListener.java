@@ -9,7 +9,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-/** Pousse la liste des joueurs aux sockets live à chaque arrivée/départ. */
+/** Pushes the player list to live sockets on join and leave. */
 public class PlayerLiveListener implements Listener {
 
     private final Main plugin;
@@ -27,7 +27,7 @@ public class PlayerLiveListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
-        // Le joueur est encore listé pendant l'event : diffusion une tick plus tard.
+        // The player is still listed during the event: broadcast one tick later.
         plugin.getServer().getScheduler().runTaskLater(plugin, hub::broadcastPlayers, 1L);
     }
 

@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Endpoints d'authentification : login, logout, session courante, mot de passe. */
+/** Authentication endpoints: login, logout, current session, password. */
 public class AuthApi {
 
     private final UserRepository users;
@@ -90,7 +90,7 @@ public class AuthApi {
         ApiSupport.ok(ctx);
     }
 
-    /** Identité de la session courante (posée par ApiController#handle). */
+    /** Current session identity, set by ApiController#handle. */
     public void handleSession(Context ctx) throws Exception {
         Session session = (Session) ctx.attribute(ApiSupport.SESSION_ATTRIBUTE);
         if (session == null || !session.enabled()) {
@@ -102,8 +102,8 @@ public class AuthApi {
     }
 
     /**
-     * Changement de mot de passe sans session (premier login forcé) : prouve la
-     * connaissance du mot de passe actuel. Soumis au même limiteur que le login.
+     * Password change without a session (forced first login): proves knowledge of
+     * the current password. Uses the same limiter as login.
      */
     public void handlePasswordChange(Context ctx) throws SQLException {
         Map<String, Object> body = support.jsonBody(ctx);
@@ -144,7 +144,7 @@ public class AuthApi {
         users.update(new User(user.getId(), user.getUsername(), PasswordHasher.hash(newPassword),
                 user.getRole(), user.isEnabled(), user.getCreatedAt(), user.getLastLogin()));
         users.clearPasswordChangeRequired(user.getId());
-        // Le mot de passe a changé : les autres sessions ne sont plus dignes de confiance.
+        // Password changed: other sessions can no longer be trusted.
         sessionManager.removeSessionsForUser(user.getUsername());
         ApiSupport.ok(ctx);
     }

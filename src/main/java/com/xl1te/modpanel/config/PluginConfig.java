@@ -10,10 +10,9 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Fusionne la config embarquée dans celle du serveur : seules les clés
- * manquantes sont ajoutées, les valeurs de l'utilisateur sont préservées.
- * Délègue le parsing à SnakeYAML via Bukkit (indentation, listes, ":" dans
- * les valeurs gérés) au lieu d'un parseur maison.
+ * Merges the bundled config into the server file: only missing keys are added,
+ * existing user values are kept. Parsing is delegated to SnakeYAML via Bukkit
+ * instead of a home-grown parser.
  */
 public class PluginConfig {
 
