@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Live socket registry and broadcast of the online player list. */
+/** Live socket registry and permission-gated player/inventory broadcasts. */
 public class LiveHub {
 
     private final Main plugin;
     private final ApiSupport support;
-    private final ConcurrentHashMap<String, WsContext> sockets = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, Client> sockets = new ConcurrentHashMap<>();
     private volatile boolean closing = false;
     private BukkitTask heartbeat;
 
@@ -25,8 +25,11 @@ public class LiveHub {
         this.support = support;
     }
 
-    public void add(String id, WsContext ctx) {
-        sockets.put(id, ctx);
+    private record Client(WsContext ctx, boolean players, boolean detail) {
+    }
+
+    public void add(String id, WsContext ctx, boolean players, boolean detail) {
+        sockets.put(id, new Client(ctx, players, detail));
     }
 
     public void remove(String id) {
@@ -53,9 +56,9 @@ public class LiveHub {
             return;
         }
         heartbeat = plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, () -> {
-            sockets.forEach((id, ctx) -> {
+            sockets.forEach((id, client) -> {
                 try {
-                    ctx.sendPing();
+                    client.ctx().sendPing();
                 } catch (Exception e) {
                     sockets.remove(id);
                 }
@@ -66,9 +69,9 @@ public class LiveHub {
     /** Closes every socket before Jetty stops. */
     public void closeAll() {
         closing = true;
-        sockets.forEach((id, ctx) -> {
+        sockets.forEach((id, client) -> {
             try {
-                ctx.closeSession(WsCloseStatus.SERVICE_RESTART, "Server stopping");
+                client.ctx().closeSession(WsCloseStatus.SERVICE_RESTART, "Server stopping");
             } catch (Exception ignored) {
             }
         });
@@ -111,7 +114,7 @@ public class LiveHub {
         }
     }
 
-    /** Pushes the full player list to every socket (join/quit/kick). */
+    /** Pushes the full player list to sockets holding the players permission. */
     public void broadcastPlayers() {
         if (sockets.isEmpty()) {
             return;
@@ -123,24 +126,30 @@ public class LiveHub {
             support.logger().warning("Failed to collect players for live broadcast: " + e.getMessage());
             return;
         }
-        sockets.forEach((id, ctx) -> {
+        sockets.forEach((id, client) -> {
+            if (!client.players()) {
+                return;
+            }
             try {
-                ctx.send(payload);
+                client.ctx().send(payload);
             } catch (Exception e) {
                 sockets.remove(id);
             }
         });
     }
 
-    /** Signals an inventory change; clients filter by player name. */
+    /** Signals an inventory change to detail sockets; clients filter by player name. */
     public void broadcastInventory(String playerName) {
         if (sockets.isEmpty() || playerName == null) {
             return;
         }
         final String payload = support.gson().toJson(Map.of("type", "inventory", "player", playerName));
-        sockets.forEach((id, ctx) -> {
+        sockets.forEach((id, client) -> {
+            if (!client.detail()) {
+                return;
+            }
             try {
-                ctx.send(payload);
+                client.ctx().send(payload);
             } catch (Exception e) {
                 sockets.remove(id);
             }

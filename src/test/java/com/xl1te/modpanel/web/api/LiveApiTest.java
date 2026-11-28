@@ -84,8 +84,19 @@ class LiveApiTest {
 
         api.handleConnect(socket);
 
-        verify(hub).add("socket-1", socket);
+        verify(hub).add("socket-1", socket, true, false);
         verify(hub).sendSnapshot(socket);
+    }
+
+    @Test
+    void userWithOnlyDetailPermissionGetsInventoryUpdatesWithoutSnapshot() {
+        String token = sessions.createSession("bob", 2, "moderator", Set.of("modpanel.player.detail"), true);
+        when(socket.cookie(SessionManager.SESSION_COOKIE)).thenReturn(token);
+
+        api.handleConnect(socket);
+
+        verify(hub).add("socket-1", socket, false, true);
+        verify(hub, never()).sendSnapshot(socket);
     }
 
     @Test
@@ -95,7 +106,7 @@ class LiveApiTest {
 
         api.handleConnect(socket);
 
-        verify(hub).add("socket-1", socket);
+        verify(hub).add("socket-1", socket, true, true);
     }
 
     @Test

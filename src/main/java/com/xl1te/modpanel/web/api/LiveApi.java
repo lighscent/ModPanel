@@ -9,9 +9,9 @@ import io.javalin.websocket.WsConnectContext;
 import io.javalin.websocket.WsErrorContext;
 
 /**
- * Live socket lifecycle (/api/live). Auth uses the HttpOnly session cookie,
- * sent automatically during the handshake, plus the modpanel.players permission,
- * like the REST endpoint.
+ * Live socket lifecycle (/api/live). Auth uses the HttpOnly session cookie, sent
+ * automatically during the handshake. Accepts modpanel.players (list stream) or
+ * modpanel.player.detail (inventory stream); each broadcast is gated per socket.
  */
 public class LiveApi {
 
@@ -32,12 +32,16 @@ public class LiveApi {
             ctx.closeSession(WsCloseStatus.POLICY_VIOLATION, "Unauthorized");
             return;
         }
-        if (!ApiSupport.hasPermission(session, "modpanel.players")) {
+        boolean players = ApiSupport.hasPermission(session, "modpanel.players");
+        boolean detail = ApiSupport.hasPermission(session, "modpanel.player.detail");
+        if (!players && !detail) {
             ctx.closeSession(WsCloseStatus.POLICY_VIOLATION, "Forbidden");
             return;
         }
-        hub.add(ctx.sessionId(), ctx);
-        hub.sendSnapshot(ctx);
+        hub.add(ctx.sessionId(), ctx, players, detail);
+        if (players) {
+            hub.sendSnapshot(ctx);
+        }
     }
 
     public void handleClose(WsCloseContext ctx) {
