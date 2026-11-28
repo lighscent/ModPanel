@@ -7,26 +7,26 @@
     <link rel="stylesheet" href="../css/app.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
   </head>
-  <body class="flex min-h-screen items-center justify-center bg-bg p-6">
-    <div class="w-full max-w-[380px] rounded-md border border-line bg-panel p-8">
+  <body class="flex min-h-screen items-center justify-center p-6">
+    <div class="w-full max-w-[380px] rounded-lg border border-line bg-panel p-6">
       <img class="mx-auto mb-4 block size-10 rounded-[10px] object-cover" src="../img/modpanel_500px.png" alt="ModPanel" />
-      <div class="text-center text-[19px] font-semibold">ModPanel</div>
-      <div class="mb-6 mt-0.5 text-center text-[13px] text-dim">Moderation Control Panel</div>
+      <div class="text-center text-lg font-semibold tracking-tight">ModPanel</div>
+      <div class="mb-6 mt-1 text-center text-sm text-dim">Moderation Control Panel</div>
       <form id="loginForm">
         <div class="mb-3.5">
           <label for="username" class="mb-1 block text-[13px] font-semibold text-dim">Username</label>
           <input type="text" id="username" name="username" autocomplete="username" required
-                 class="w-full rounded border border-[#4a525d] bg-[#23272d] px-3 py-2 text-[15px] text-ink outline-none transition focus:border-accent focus:ring-[3px] focus:ring-accent/20" />
+                 class="h-9 w-full rounded-md border border-line bg-transparent px-3 text-sm text-ink outline-none transition focus-visible:border-white/30 focus-visible:ring-2 focus-visible:ring-white/10" />
         </div>
         <div class="mb-3.5">
           <label for="password" class="mb-1 block text-[13px] font-semibold text-dim">Password</label>
           <input type="password" id="password" name="password" autocomplete="current-password" required
-                 class="w-full rounded border border-[#4a525d] bg-[#23272d] px-3 py-2 text-[15px] text-ink outline-none transition focus:border-accent focus:ring-[3px] focus:ring-accent/20" />
+                 class="h-9 w-full rounded-md border border-line bg-transparent px-3 text-sm text-ink outline-none transition focus-visible:border-white/30 focus-visible:ring-2 focus-visible:ring-white/10" />
         </div>
         <button type="submit" id="loginBtn"
-                class="mt-1.5 flex w-full items-center justify-center gap-2 rounded bg-accent py-2.5 text-[15px] font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60">
+                class="mt-1.5 flex w-full items-center justify-center gap-2 h-9 rounded-md bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60">
           <span id="loginText">Sign In</span>
-          <div id="spinner" style="display:none" class="size-4 animate-spin rounded-full border-2 border-white/45 border-t-white"></div>
+          <div id="spinner" style="display:none" class="size-4 animate-spin rounded-full border-2 border-black/25 border-t-black"></div>
         </button>
       </form>
       <div id="errorMsg" style="display:none" class="mt-3 rounded border border-red-500/35 bg-red-500/15 px-2.5 py-2 text-center text-[13px] text-red-300"></div>
@@ -57,7 +57,7 @@
           const data = await res.json().catch(() => ({}));
 
           if (res.ok) {
-            // Session posée par cookie HttpOnly (Set-Cookie) : rien à stocker côté JS.
+            // Session is set via HttpOnly cookie (Set-Cookie): nothing to store in JS.
             window.location.href = '/dashboard';
           } else {
             showError(data.error || ('Login failed (' + res.status + ')'));
@@ -76,7 +76,7 @@
         errorMsg.style.display = 'block';
       }
 
-      // Déjà connecté (cookie de session valide) : aller au dashboard.
+      // Already signed in (valid session cookie): go to the dashboard.
       fetch('/api/auth/session').then((r) => {
         if (r.ok) window.location.href = '/dashboard';
       }).catch(() => {});

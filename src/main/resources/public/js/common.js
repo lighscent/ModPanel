@@ -8,53 +8,53 @@ export const PAGE_TITLES = {
 };
 
 export const ui = {
-  page: 'mb-5 flex items-center gap-2 text-[19px] font-semibold',
-  sectionTitle: 'mb-2.5 mt-6 flex items-center gap-2 text-[15px] font-semibold',
-  statsGrid: 'mb-6 grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-3.5 max-[860px]:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]',
-  statCard: 'relative min-h-[96px] overflow-hidden rounded-md px-4 py-3.5 text-white',
-  statLabel: 'mb-1 flex items-center gap-1.5 text-[13px] text-white/90',
-  statValue: 'stat-value text-[27px] font-bold leading-tight tracking-tight tabular-nums',
-  statText: 'stat-value pr-9 text-[17px] font-semibold leading-snug [overflow-wrap:anywhere]',
-  statSub: 'mt-2 flex items-center gap-1.5 text-[12.5px] text-white/85',
-  ghost: 'pointer-events-none absolute bottom-2 right-2.5 text-[46px] text-white/15',
-  teal: 'bg-[linear-gradient(135deg,#1c8296,#12606f)]',
-  green: 'bg-[linear-gradient(135deg,#218a49,#16602f)]',
-  amber: 'bg-[linear-gradient(135deg,#bd7c1f,#8c5a12)]',
-  red: 'bg-[linear-gradient(135deg,#b8433e,#8c2f2b)]',
-  blue: 'bg-[linear-gradient(135deg,#1a6fa8,#14517c)]',
-  tableWrap: 'overflow-hidden rounded-md border border-line bg-panel max-[860px]:overflow-x-auto',
-  table: 'w-full border-collapse max-[860px]:min-w-[520px]',
-  th: 'border-b border-line bg-raised px-3.5 py-2 text-left text-[10.5px] font-semibold uppercase tracking-wider text-dim',
-  td: 'border-b border-line px-3.5 py-2 text-[13px]',
-  row: 'hover:bg-raised/60',
-  rowLink: 'cursor-pointer hover:bg-[#36414c]',
-  ping: 'inline-block rounded px-1.5 py-0.5 text-[11.5px] font-semibold tabular-nums',
-  pingGood: 'bg-emerald-500/15 text-emerald-300',
-  pingWarn: 'bg-amber-500/15 text-amber-300',
-  pingBad: 'bg-red-500/15 text-red-300',
-  empty: 'rounded-md border border-dashed border-[#4a525d] bg-white/[0.02] p-6 text-center text-[13px] text-dim',
-  btn: 'inline-flex items-center gap-2 rounded px-3.5 py-1.5 text-[12.5px] font-semibold transition',
+  page: 'text-xl font-semibold tracking-tight',
+  sectionTitle: 'text-sm font-semibold tracking-tight',
+  statsGrid: 'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3',
+  statCard: 'rounded-lg border p-4',
+  statLabel: 'flex items-center justify-between gap-2 text-xs font-medium text-muted',
+  statValue: 'stat-value mt-3 text-2xl font-semibold tracking-tight tabular-nums text-ink',
+  statText: 'stat-value mt-3 pr-2 text-base font-semibold leading-snug text-ink [overflow-wrap:anywhere]',
+  statSub: 'mt-1 text-xs text-dim',
+  ghost: 'hidden',
+  teal: 'border-sky-500/30 bg-sky-500/10',
+  green: 'border-emerald-500/30 bg-emerald-500/10',
+  amber: 'border-amber-500/30 bg-amber-500/10',
+  red: 'border-red-500/30 bg-red-500/10',
+  blue: 'border-violet-500/30 bg-violet-500/10',
+  tableWrap: 'overflow-hidden rounded-lg border border-line bg-panel max-[1024px]:overflow-x-auto',
+  table: 'w-full border-collapse max-[1024px]:min-w-[520px]',
+  th: 'h-10 border-b border-line px-3 text-left align-middle text-xs font-medium text-dim',
+  td: 'border-b border-line px-3 py-2.5 align-middle text-[13.5px]',
+  row: 'hover:bg-white/[0.03]',
+  rowLink: 'cursor-pointer hover:bg-white/[0.04]',
+  ping: 'inline-flex items-center rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium tabular-nums',
+  pingGood: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+  pingWarn: 'border-amber-500/25 bg-amber-500/10 text-amber-300',
+  pingBad: 'border-red-500/25 bg-red-500/10 text-red-300',
+  empty: 'rounded-lg border border-dashed border-line bg-white/[0.02] p-6 text-center text-sm text-dim',
+  btn: 'inline-flex h-8 items-center gap-2 rounded-md px-3 text-xs font-medium transition-colors',
   btnPrimary: 'bg-accent text-white hover:bg-accent-dark',
-  back: 'mb-3 inline-flex items-center gap-2 rounded border border-[#4a525d] px-2.5 py-1 text-[12px] font-semibold text-dim transition hover:border-accent hover:text-white',
-  refresh: 'mt-3 text-right text-[11.5px] text-muted',
-  userCard: 'flex items-center justify-between gap-4 rounded-md border border-line bg-panel px-3.5 py-3 hover:border-[#4a525d]',
-  badge: 'rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
-  badgeAdmin: 'bg-red-500/15 text-red-300',
-  badgeMod: 'bg-emerald-500/15 text-emerald-300',
-  badgeOff: 'bg-white/10 text-dim',
-  card: 'rounded-md border border-line bg-panel',
-  detailGrid: 'grid grid-cols-2 gap-x-6 max-[860px]:grid-cols-1',
-  detailRow: 'flex justify-between gap-4 border-b border-line py-1.5 text-[13px]',
+  back: 'mb-4 inline-flex h-8 items-center gap-2 rounded-md border border-line px-3 text-xs font-medium text-dim transition-colors hover:bg-white/5 hover:text-ink',
+  refresh: 'mt-3 text-right text-xs text-muted',
+  userCard: 'flex items-center justify-between gap-4 rounded-lg border border-line bg-panel px-4 py-3 transition-colors hover:border-[#3f3f46]',
+  badge: 'inline-flex items-center rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium',
+  badgeAdmin: 'border-red-500/25 bg-red-500/10 text-red-300',
+  badgeMod: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+  badgeOff: 'border-line bg-white/5 text-dim',
+  card: 'rounded-lg border border-line bg-panel',
+  detailGrid: 'grid grid-cols-1 gap-x-8 sm:grid-cols-2',
+  detailRow: 'flex items-center justify-between gap-4 border-b border-line py-2 text-[13.5px] last:border-b-0',
   detailLabel: 'text-dim',
-  detailValue: 'text-right font-medium',
-  subSection: 'mb-1.5 mt-3.5 text-[11px] font-semibold uppercase tracking-wider text-dim',
-  invGrid: 'mb-1 grid grid-cols-9 gap-[3px]',
-  invSlot: 'relative flex aspect-square min-h-[40px] max-w-[44px] items-center justify-center rounded-[3px] border border-[#454d58] bg-raised',
-  invImg: 'size-[26px] [image-rendering:pixelated]',
+  detailValue: 'text-right font-medium text-ink',
+  subSection: 'text-xs font-medium uppercase tracking-wider text-muted',
+  invRow: 'flex gap-1',
+  invSlot: 'relative flex size-[45px] shrink-0 items-center justify-center rounded-sm border border-line bg-raised transition-colors hover:border-white/40',
+  invImg: 'h-[62%] w-[62%] object-contain [image-rendering:pixelated]',
   itemCount: 'absolute bottom-0 right-0.5 text-[10px] font-bold text-white [text-shadow:1px_1px_1px_rgba(0,0,0,.85)]',
-  invLabel: 'mb-1 mt-2 text-[9.5px] uppercase tracking-wider text-muted',
-  effect: 'mr-1 mt-1 inline-block rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-[10.5px] text-sky-300',
-  muted: 'text-[12px] text-dim'
+  invLabel: 'mb-1 mt-3 text-[9.5px] font-semibold uppercase tracking-wider text-muted',
+  effect: 'mr-1 mt-1 inline-flex items-center rounded-md border border-line bg-white/5 px-1.5 py-0.5 text-[11px] text-dim',
+  muted: 'text-xs text-dim'
 };
 
 export function escapeHtml(str) {
@@ -90,8 +90,32 @@ export function playerUrl(name) {
 /* Inline handlers in the pages (logout button) need a global. */
 window.logout = logout;
 
-/* Who am I (cookie session); any failure sends back to the login page. */
+/* ========== QUICK SEARCH (sidebar) ========== */
+document.addEventListener('keydown', (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+  const input = document.querySelector('[data-quick-search]');
+  if (input && input.offsetParent !== null) {
+    event.preventDefault();
+    input.focus();
+    input.select();
+  }
+});
+
+document.addEventListener('input', (event) => {
+  const input = event.target.closest('[data-quick-search]');
+  if (!input) return;
+  const query = input.value.trim().toLowerCase();
+  document.querySelectorAll('aside a[data-nav]').forEach((link) => {
+    link.classList.toggle('hidden', query.length > 0 && !link.textContent.toLowerCase().includes(query));
+  });
+});
+
+/* ========== SESSION ========== */
 let sessionUsername = null;
+
+function avatarInitial(name) {
+  return (name || '?').trim().charAt(0).toUpperCase() || '?';
+}
 
 export async function loadSessionUser() {
   try {
@@ -105,22 +129,24 @@ export async function loadSessionUser() {
   }
 }
 
-/** Re-applies the cached username after an AJAX body swap. */
+/** Re-applies the cached username/avatar after an AJAX body swap. */
 export function applySessionUser() {
   const el = document.getElementById('usernameDisplay');
   if (el && sessionUsername) el.textContent = sessionUsername;
+  const avatar = document.querySelector('[data-avatar]');
+  if (avatar) avatar.textContent = avatarInitial(sessionUsername);
 }
 
 /* ========== LIVE (WebSocket) ========== */
 let liveSocket = null;
 let liveConnected = false;
 let liveRetryMs = 1000;
-let liveHandler = null;
+let liveHandlers = {};
 
 export function liveBadgeHtml() {
-  const cls = liveConnected ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-dim';
+  const cls = liveConnected ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300' : 'border-line bg-white/5 text-dim';
   const label = liveConnected ? 'Live' : 'Reconnecting…';
-  return `<span id="liveBadge" class="${ui.badge} ml-auto ${cls}">● ${label}</span>`;
+  return `<span id="liveBadge" class="${ui.badge} ${cls}"><span class="mr-1 size-1.5 rounded-full bg-current"></span>${label}</span>`;
 }
 
 export function refreshLiveBadge() {
@@ -128,10 +154,13 @@ export function refreshLiveBadge() {
   if (el) el.outerHTML = liveBadgeHtml();
 }
 
-/** handler(players, maxPlayers) or null to stop delivering updates. */
-export function initLive(handler) {
-  liveHandler = handler;
-  if (handler) connectLive();
+/**
+ * handlers: { onPlayers(players, maxPlayers), onInventory(playerName) }
+ * (a plain function is still accepted for onPlayers). null stops the callbacks.
+ */
+export function initLive(handlers) {
+  liveHandlers = typeof handlers === 'function' ? { onPlayers: handlers } : (handlers || {});
+  if (liveHandlers.onPlayers || liveHandlers.onInventory) connectLive();
 }
 
 function connectLive() {
@@ -149,8 +178,12 @@ function connectLive() {
   ws.onmessage = (event) => {
     let msg;
     try { msg = JSON.parse(event.data); } catch (e) { return; }
-    if (!msg || msg.type !== 'players' || !Array.isArray(msg.players)) return;
-    if (liveHandler) liveHandler(msg.players, msg.maxPlayers);
+    if (!msg) return;
+    if (msg.type === 'players' && Array.isArray(msg.players)) {
+      if (liveHandlers.onPlayers) liveHandlers.onPlayers(msg.players, msg.maxPlayers);
+    } else if (msg.type === 'inventory') {
+      if (liveHandlers.onInventory) liveHandlers.onInventory(msg.player);
+    }
   };
   ws.onclose = () => {
     if (liveSocket !== ws) return;

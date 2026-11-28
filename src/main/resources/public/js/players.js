@@ -1,5 +1,3 @@
-/* Players page: full online-player table, live + adaptive polling. */
-
 import { ui, escapeHtml, apiFetch, initLive, refreshLiveBadge } from './common.js';
 
 let playersTimer = null;
@@ -24,12 +22,12 @@ function renderPlayers(players) {
     <th class="${ui.th}">Player</th><th class="${ui.th}">World</th><th class="${ui.th}">Health</th><th class="${ui.th}">Ping</th><th class="${ui.th}">IP</th><th class="${ui.th}">Coords</th><th class="${ui.th}">Game Mode</th>
   </tr></thead><tbody>
     ${players.map(p => `<tr class="${ui.rowLink}" data-player="${escapeHtml(p.name)}">
-      <td class="${ui.td}"><span class="font-semibold text-[#7fc4e8]">${escapeHtml(p.displayName)}</span></td>
+      <td class="${ui.td}"><span class="font-semibold text-ink">${escapeHtml(p.displayName)}</span></td>
       <td class="${ui.td} text-dim">${escapeHtml(p.world)}</td>
       <td class="${ui.td}">${p.health}/${p.maxHealth}</td>
       <td class="${ui.td}"><span class="${ui.ping} ${p.ping > 150 ? ui.pingBad : p.ping > 80 ? ui.pingWarn : ui.pingGood}">${p.ping}ms</span></td>
       <td class="${ui.td} font-mono text-[11.5px] text-dim">${escapeHtml(p.ip)}</td>
-      <td class="${ui.td} font-mono text-[12px] text-[#7fc4e8]">${p.x}, ${p.y}, ${p.z}</td>
+      <td class="${ui.td} font-mono text-[12px] text-dim">${p.x}, ${p.y}, ${p.z}</td>
       <td class="${ui.td} text-dim">${escapeHtml(p.gamemode)}</td>
     </tr>`).join('')}
   </tbody></table></div>`;
@@ -52,10 +50,10 @@ function schedulePlayersRefresh() {
 
 export async function init() {
   refreshPlayers();
-  initLive((players) => {
+  initLive({ onPlayers: (players) => {
     renderPlayers(players);
     schedulePlayersRefresh();
-  });
+  } });
   refreshLiveBadge();
 
   return () => {

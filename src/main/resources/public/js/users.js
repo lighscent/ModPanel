@@ -1,5 +1,3 @@
-/* Users page: panel accounts + create-user modal. */
-
 import { ui, escapeHtml, apiFetch } from './common.js';
 
 async function loadUsers() {
@@ -15,9 +13,12 @@ async function loadUsers() {
     }
     target.innerHTML = `<div class="grid gap-1.5">
       ${users.map(u => `<div class="${ui.userCard}">
-        <div class="flex flex-col gap-0.5">
-          <div class="text-[13.5px] font-semibold">${escapeHtml(u.username)}</div>
-          <div class="text-[11.5px] text-dim">Role: ${escapeHtml(u.role)} | Created: ${u.createdAt ? escapeHtml(u.createdAt.split('T')[0]) : 'N/A'} | Last login: ${u.lastLogin ? escapeHtml(u.lastLogin.split('T')[0]) : 'Never'}</div>
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-white/5 text-xs font-semibold uppercase">${escapeHtml((u.username || '?').charAt(0))}</div>
+          <div class="flex min-w-0 flex-col gap-0.5">
+            <div class="truncate text-sm font-medium">${escapeHtml(u.username)}</div>
+            <div class="truncate text-xs text-dim">Role: ${escapeHtml(u.role)} · Created: ${u.createdAt ? escapeHtml(u.createdAt.split('T')[0]) : 'N/A'} · Last login: ${u.lastLogin ? escapeHtml(u.lastLogin.split('T')[0]) : 'Never'}</div>
+          </div>
         </div>
         <div class="flex flex-wrap gap-1.5">
           ${u.role === 'admin' || u.role === 'owner' ? `<span class="${ui.badge} ${ui.badgeAdmin}">admin</span>` : `<span class="${ui.badge} ${ui.badgeMod}">mod</span>`}

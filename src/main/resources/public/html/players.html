@@ -8,45 +8,58 @@
     <link rel="stylesheet" href="../css/app.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
-  <body class="min-h-screen">
-    <div class="sticky top-0 z-50 flex h-[52px] items-center justify-between bg-accent px-4">
-      <div class="flex items-center gap-2.5">
-        <img class="size-6 rounded-md object-cover" src="/img/modpanel_500px.png" alt="ModPanel" />
-        <div class="text-[15px] font-semibold text-white">ModPanel</div>
+  <body class="flex h-screen min-h-0 flex-col overflow-hidden">
+    <header class="z-50 flex h-14 shrink-0 items-center gap-1 border-b border-line bg-bg px-3 sm:px-4">
+      <img class="ml-1 size-7 rounded-md object-cover" src="/img/modpanel_500px.png" alt="ModPanel" />
+      <div class="flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-ink">
+        <span id="usernameDisplay" class="max-w-[160px] truncate">account</span>
+       
       </div>
-      <div class="flex items-center gap-3">
-        <span class="text-[13px] text-white/80" id="usernameDisplay"></span>
-        <button class="inline-flex items-center gap-2 rounded border border-white/45 px-2.5 py-1 text-[12px] font-semibold text-white transition hover:border-white hover:bg-white/15" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      <div class="ml-auto flex items-center gap-1">
+        <button class="grid size-8 place-items-center rounded-md text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300" title="Log out" onclick="logout()"><i class="fas fa-right-from-bracket text-xs"></i></button>
+        <div class="ml-1 grid size-8 place-items-center rounded-full border border-line bg-white/5 text-xs font-semibold" data-avatar>?</div>
       </div>
-    </div>
+    </header>
 
-    <div class="flex min-h-[calc(100vh-52px)] max-[860px]:flex-col">
-      <nav class="sticky top-[52px] flex h-[calc(100vh-52px)] w-56 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-[#343a42] bg-[#23272d] p-2 max-[860px]:h-auto max-[860px]:w-full max-[860px]:flex-row max-[860px]:overflow-x-auto max-[860px]:border-b max-[860px]:border-r-0 max-[860px]:py-1.5">
-        <div class="px-3 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted max-[860px]:hidden">Monitoring</div>
-        <a class="flex cursor-pointer items-center gap-3 border-l-[3px] border-l-transparent px-3 py-[9px] text-[13.5px] text-dim transition hover:bg-panel hover:text-ink max-[860px]:whitespace-nowrap max-[860px]:border-b-2 max-[860px]:border-l-0 max-[860px]:px-2.5 max-[860px]:py-1.5" href="/dashboard">
-          <i class="fas fa-chart-simple w-[18px] text-center"></i> Dashboard
+    <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
+      <aside class="z-40 flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-bg p-2 lg:h-full lg:w-64 lg:flex-col lg:overflow-y-auto lg:border-b-0 lg:border-r lg:bg-[#0a0a0a] lg:p-3">
+        <div class="relative hidden lg:block">
+          <i class="fas fa-magnifying-glass pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-muted"></i>
+          <input data-quick-search type="search" placeholder="Quick search..." class="h-9 w-full rounded-md border border-line bg-white/[0.03] pl-8 pr-14 text-sm text-ink outline-none placeholder:text-muted focus-visible:border-white/30" />
+          <kbd class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-line px-1 py-0.5 text-[10px] text-muted">Ctrl K</kbd>
+        </div>
+        <div class="hidden px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-dim lg:block">Monitoring</div>
+        <a class="flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-sm text-dim transition-colors hover:bg-white/5 hover:text-ink" data-nav href="/dashboard">
+          <i class="fas fa-chart-simple w-4 text-center text-xs"></i> Dashboard
         </a>
-        <a class="flex cursor-pointer items-center gap-3 border-l-[3px] border-l-[#2f9fe0] bg-panel px-3 py-[9px] text-[13.5px] font-semibold text-white transition max-[860px]:whitespace-nowrap max-[860px]:border-b-2 max-[860px]:border-b-[#2f9fe0] max-[860px]:border-l-0 max-[860px]:px-2.5 max-[860px]:py-1.5" href="/players">
-          <i class="fas fa-users w-[18px] text-center text-[#7fc4e8]"></i> Players
+        <a class="flex h-9 shrink-0 items-center gap-2.5 rounded-md bg-white/[0.1] px-2.5 text-sm font-medium text-ink" data-nav href="/players">
+          <i class="fas fa-users w-4 text-center text-xs"></i> Players
         </a>
-        <div class="px-3 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted max-[860px]:hidden">Administration</div>
-        <a class="flex cursor-pointer items-center gap-3 border-l-[3px] border-l-transparent px-3 py-[9px] text-[13.5px] text-dim transition hover:bg-panel hover:text-ink max-[860px]:whitespace-nowrap max-[860px]:border-b-2 max-[860px]:border-l-0 max-[860px]:px-2.5 max-[860px]:py-1.5" href="/users">
-          <i class="fas fa-user-shield w-[18px] text-center"></i> Users
+        <div class="hidden px-2 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-dim lg:block">Administration</div>
+        <a class="flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-sm text-dim transition-colors hover:bg-white/5 hover:text-ink" data-nav href="/users">
+          <i class="fas fa-user-shield w-4 text-center text-xs"></i> Users
         </a>
-        <a class="flex cursor-pointer items-center gap-3 border-l-[3px] border-l-transparent px-3 py-[9px] text-[13.5px] text-dim transition hover:bg-panel hover:text-ink max-[860px]:whitespace-nowrap max-[860px]:border-b-2 max-[860px]:border-l-0 max-[860px]:px-2.5 max-[860px]:py-1.5" href="/whitelist">
-          <i class="fas fa-shield-halved w-[18px] text-center"></i> IP Whitelist
+        <a class="flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-sm text-dim transition-colors hover:bg-white/5 hover:text-ink" data-nav href="/whitelist">
+          <i class="fas fa-shield-halved w-4 text-center text-xs"></i> IP Whitelist
         </a>
-      </nav>
+      </aside>
 
-      <main class="min-w-0 flex-1 px-7 pb-12 pt-6 max-[860px]:px-4 max-[860px]:py-4">
-        <div class="mb-5 flex items-center gap-2 text-[19px] font-semibold">
-          <i class="fas fa-users"></i>Players
-          <span id="liveBadge" class="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dim">● Reconnecting…</span>
+      <main class="mx-auto w-full max-w-[1400px] flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 class="text-[28px] font-semibold tracking-tight">Players</h1>
+            <p class="mt-1 text-sm text-dim">Online players and their live status.</p>
+          </div>
+          <span id="liveBadge" class="inline-flex items-center rounded-md border border-line bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-dim"><span class="mr-1 size-1.5 rounded-full bg-current"></span>Reconnecting…</span>
         </div>
         <div id="players-table"></div>
       </main>
     </div>
 
+    <footer class="flex h-10 shrink-0 items-center justify-between border-t border-line px-4 text-xs text-muted sm:px-6">
+      <span>ModPanel</span>
+      <span>Server administration</span>
+    </footer>
     <script type="module" src="../js/router.js"></script>
   </body>
 </html>

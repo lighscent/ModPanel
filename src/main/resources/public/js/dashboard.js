@@ -1,5 +1,3 @@
-/* Dashboard page: stats tiles + compact online-player list. */
-
 import { ui, escapeHtml, apiFetch, initLive } from './common.js';
 
 let statsTimer = null;
@@ -16,12 +14,11 @@ function playersRefreshDelay(count) {
 function updatePlayerCountCard(count, max) {
   const cards = document.querySelectorAll('.stat-value');
   if (cards[0] && typeof max !== 'undefined') {
-    cards[0].innerHTML = count + '<span class="text-[16px] font-medium text-white/70">/' + max + '</span>';
+    cards[0].innerHTML = count + '<span class="text-sm font-medium text-muted">/' + max + '</span>';
   }
 }
 
 function renderStats(d) {
-  const tpsClass = d.tps < 15 ? ui.red : d.tps < 18 ? ui.amber : ui.green;
   const rawVersion = d.mcVersion || '';
   const mcStart = rawVersion.indexOf('(MC:');
   const mcEnd = mcStart < 0 ? -1 : rawVersion.indexOf(')', mcStart + 4);
@@ -33,20 +30,17 @@ function renderStats(d) {
   stats.innerHTML = `
     <div class="${ui.statsGrid}">
       <div class="${ui.statCard} ${ui.teal}">
-        <i class="fas fa-user-group ${ui.ghost}"></i>
-        <div class="${ui.statLabel}"><i class="fas fa-user-group"></i>Players Online</div>
-        <div class="${ui.statValue}">${d.playerCount}<span class="text-[16px] font-medium text-white/70">/${d.maxPlayers}</span></div>
+        <div class="${ui.statLabel}">Players online<i class="fas fa-user-group text-[11px] text-sky-300"></i></div>
+        <div class="${ui.statValue}">${d.playerCount}<span class="text-sm font-medium text-muted">/${d.maxPlayers}</span></div>
         <div class="${ui.statSub}">${escapeHtml(d.serverName || 'Minecraft Server')}</div>
       </div>
-      <div class="${ui.statCard} ${tpsClass}">
-        <i class="fas fa-gauge-high ${ui.ghost}"></i>
-        <div class="${ui.statLabel}"><i class="fas fa-gauge-high"></i>TPS</div>
-        <div class="${ui.statValue}">${d.tps.toFixed(1)}</div>
-        <div class="${ui.statSub}">Target: 20.0</div>
+      <div class="${ui.statCard} ${d.tps < 15 ? ui.red : d.tps < 18 ? ui.amber : ui.green}">
+        <div class="${ui.statLabel}">TPS<i class="fas fa-gauge-high text-[11px] ${d.tps < 15 ? 'text-red-300' : d.tps < 18 ? 'text-amber-300' : 'text-emerald-300'}"></i></div>
+        <div class="${ui.statValue} ${d.tps < 15 ? 'text-red-300' : d.tps < 18 ? 'text-amber-300' : 'text-emerald-300'}">${d.tps.toFixed(1)}</div>
+        <div class="${ui.statSub}">Target 20.0</div>
       </div>
       <div class="${ui.statCard} ${ui.blue}">
-        <i class="fas fa-server ${ui.ghost}"></i>
-        <div class="${ui.statLabel}"><i class="fas fa-server"></i>Server</div>
+        <div class="${ui.statLabel}">Server<i class="fas fa-server text-[11px] text-violet-300"></i></div>
         <div class="${ui.statText}" title="${escapeHtml(implVersion)}">${escapeHtml((d.serverName || 'Server') + ': ' + (mcVersion || 'N/A'))}</div>
         <div class="${ui.statSub}">Version</div>
       </div>
@@ -58,7 +52,7 @@ async function refreshStats() {
     const res = await apiFetch('/api/stats');
     const d = await res.json();
     if (d && typeof d.playerCount !== 'undefined') renderStats(d);
-  } catch (e) { /* garde l'affichage précédent */ }
+  } catch (e) { /* keep the previous rendering */ }
 }
 
 function renderPlayersMini(players) {
@@ -75,7 +69,7 @@ function renderPlayersMini(players) {
     <th class="${ui.th}">Player</th><th class="${ui.th}">World</th><th class="${ui.th}">Health</th><th class="${ui.th}">Ping</th>
   </tr></thead><tbody>
     ${players.map(p => `<tr class="${ui.rowLink}" data-player="${escapeHtml(p.name)}">
-      <td class="${ui.td}"><span class="font-semibold text-[#7fc4e8]">${escapeHtml(p.displayName)}</span></td>
+      <td class="${ui.td}"><span class="font-semibold text-ink">${escapeHtml(p.displayName)}</span></td>
       <td class="${ui.td} text-dim">${escapeHtml(p.world)}</td>
       <td class="${ui.td}">${p.health}/${p.maxHealth}</td>
       <td class="${ui.td}"><span class="${ui.ping} ${p.ping > 150 ? ui.pingBad : p.ping > 80 ? ui.pingWarn : ui.pingGood}">${p.ping}ms</span></td>
@@ -104,11 +98,11 @@ export async function init() {
   refreshStats();
   refreshPlayers();
   statsTimer = setInterval(refreshStats, 5000);
-  initLive((players, max) => {
+  initLive({ onPlayers: (players, max) => {
     renderPlayersMini(players);
     updatePlayerCountCard(players.length, max);
     schedulePlayersRefresh();
-  });
+  } });
 
   return () => {
     if (statsTimer) clearInterval(statsTimer);

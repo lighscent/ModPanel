@@ -4,6 +4,7 @@ import com.xl1te.modpanel.commands.MPCommand;
 import com.xl1te.modpanel.config.PluginConfig;
 import com.xl1te.modpanel.database.DatabaseManager;
 import com.xl1te.modpanel.discord.DiscordBot;
+import com.xl1te.modpanel.listeners.InventoryLiveListener;
 import com.xl1te.modpanel.listeners.PlayerLiveListener;
 import com.xl1te.modpanel.utils.BestLogger;
 import com.xl1te.modpanel.utils.VersionCheck;
@@ -60,6 +61,8 @@ public class Main extends JavaPlugin {
 
             getServer().getPluginManager().registerEvents(
                     new PlayerLiveListener(this, webServer.getLiveHub()), this);
+            getServer().getPluginManager().registerEvents(
+                    new InventoryLiveListener(this, webServer.getLiveHub()), this);
 
             this.discordBot = new DiscordBot(this, bestLogger, asyncExecutor);
             this.discordBot.startBot();

@@ -12,15 +12,15 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
 /**
- * Collecte des données joueur pour l'API. Appeler uniquement depuis le thread
- * principal Bukkit (via callSync) : l'API Bukkit n'est pas thread-safe.
+ * Player data collection for the API. Call only from the Bukkit main thread (via
+ * callSync): Bukkit's API is not thread-safe.
  */
 public final class PlayerData {
 
     private PlayerData() {
     }
 
-    /** Tuile joueur pour GET /api/players. */
+    /** Player tile for GET /api/players. */
     public static Map<String, Object> summary(Player player, Function<String, String> maskIp) {
         Map<String, Object> p = new LinkedHashMap<>();
         p.put("name", player.getName());
@@ -39,7 +39,7 @@ public final class PlayerData {
         return p;
     }
 
-    /** Fiche complète pour GET /api/players/detail. */
+    /** Full profile for GET /api/players/detail. */
     public static Map<String, Object> detail(Player player, Function<String, String> maskIp) {
         Map<String, Object> d = new LinkedHashMap<>();
         d.put("name", player.getName());
@@ -70,10 +70,10 @@ public final class PlayerData {
         PlayerInventory inv = player.getInventory();
         d.put("inventory", inventory(inv));
         d.put("armor", armor(inv));
-        ItemStack offhand = inv.getItemInOffHand();
-        if (offhand != null && !offhand.getType().isAir()) {
-            d.put("offhand", offhand.getType().name());
-        }
+        Map<String, Object> offhand = new LinkedHashMap<>();
+        offhand.put("slot", "offhand");
+        item(offhand, inv.getItemInOffHand());
+        d.put("offhand", offhand);
         return d;
     }
 
@@ -92,12 +92,11 @@ public final class PlayerData {
     private static List<Map<String, Object>> inventory(PlayerInventory inv) {
         List<Map<String, Object>> inventory = new ArrayList<>();
         for (int i = 0; i < inv.getSize(); i++) {
-            ItemStack item = inv.getItem(i);
-            if (item != null && !item.getType().isAir()) {
+            ItemStack stack = inv.getItem(i);
+            if (stack != null && !stack.getType().isAir()) {
                 Map<String, Object> slot = new LinkedHashMap<>();
                 slot.put("slot", i);
-                slot.put("type", item.getType().name());
-                slot.put("amount", item.getAmount());
+                item(slot, stack);
                 inventory.add(slot);
             }
         }
@@ -105,16 +104,29 @@ public final class PlayerData {
     }
 
     private static List<Map<String, Object>> armor(PlayerInventory inv) {
+        // getArmorContents() = [boots, leggings, chestplate, helmet]; display top-down
+        // (helmet -> boots), including empty slots.
+        ItemStack[] contents = inv.getArmorContents();
+        String[] names = { "boots", "leggings", "chestplate", "helmet" };
         List<Map<String, Object>> armor = new ArrayList<>();
-        for (ItemStack a : inv.getArmorContents()) {
-            if (a != null && !a.getType().isAir()) {
-                Map<String, Object> piece = new LinkedHashMap<>();
-                piece.put("type", a.getType().name());
-                piece.put("amount", a.getAmount());
-                armor.add(piece);
-            }
+        for (int index = 3; index >= 0; index--) {
+            Map<String, Object> piece = new LinkedHashMap<>();
+            piece.put("slot", names[index]);
+            item(piece, contents.length > index ? contents[index] : null);
+            armor.add(piece);
         }
         return armor;
+    }
+
+    /** Adds type/amount when the slot holds an item; otherwise the slot stays empty. */
+    private static void item(Map<String, Object> slot, ItemStack stack) {
+        if (stack != null && !stack.getType().isAir()) {
+            slot.put("type", stack.getType().name());
+            slot.put("amount", stack.getAmount());
+            if (stack.hasItemMeta() && stack.getItemMeta().hasDisplayName()) {
+                slot.put("displayName", stack.getItemMeta().getDisplayName());
+            }
+        }
     }
 
     private static double maxHealth(Player player) {

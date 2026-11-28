@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Registre des sockets live + diffusion de la liste des joueurs connectés. */
+/** Live socket registry and broadcast of the online player list. */
 public class LiveHub {
 
     private final Main plugin;
@@ -37,16 +37,16 @@ public class LiveHub {
         return closing;
     }
 
-    /** Remet le hub en service (après un /mp reload, le hub survit au restart). */
+    /** Puts the hub back in service after /mp reload; the hub survives a restart. */
     public synchronized void reset() {
         closing = false;
         sockets.clear();
     }
 
     /**
-     * Ping périodique via le scheduler Bukkit (30 s) : garde les connexions
-     * idle ouvertes derrière les proxies, sans thread dédié. Annulé
-     * automatiquement au disable du plugin, donc pas de fuite de classloader.
+     * Periodic ping via the Bukkit scheduler (30s) keeps idle connections open
+     * behind proxies without a dedicated thread. Cancelled when the plugin is
+     * disabled, so there is no classloader leak.
      */
     public synchronized void startHeartbeat() {
         if (heartbeat != null) {
@@ -63,7 +63,7 @@ public class LiveHub {
         }, 20L * 30, 20L * 30);
     }
 
-    /** Ferme proprement tous les sockets avant l'arrêt de Jetty. */
+    /** Closes every socket before Jetty stops. */
     public void closeAll() {
         closing = true;
         sockets.forEach((id, ctx) -> {
@@ -79,7 +79,7 @@ public class LiveHub {
         return sockets.size();
     }
 
-    /** Collecte la liste des joueurs, sur le thread principal si nécessaire. */
+    /** Collects players on the main thread when needed. */
     public List<Map<String, Object>> collectPlayers() throws Exception {
         if (plugin.getServer().isPrimaryThread()) {
             return collectNow();
@@ -95,14 +95,14 @@ public class LiveHub {
         return list;
     }
 
-    /** Snapshot complet : liste des joueurs + slots max. */
+    /** Full snapshot: player list plus max slots. */
     public Map<String, Object> snapshot() throws Exception {
         List<Map<String, Object>> players = collectPlayers();
         int maxPlayers = plugin.getServer().getMaxPlayers();
         return Map.of("type", "players", "players", players, "maxPlayers", maxPlayers);
     }
 
-    /** Envoie la liste complète à un seul socket (snapshot à la connexion). */
+    /** Sends the full player list to one socket on connect. */
     public void sendSnapshot(WsContext ctx) {
         try {
             ctx.send(support.gson().toJson(snapshot()));
@@ -111,7 +111,7 @@ public class LiveHub {
         }
     }
 
-    /** Pousse la liste complète à tous les sockets (join/quit/kick). */
+    /** Pushes the full player list to every socket (join/quit/kick). */
     public void broadcastPlayers() {
         if (sockets.isEmpty()) {
             return;
@@ -123,6 +123,21 @@ public class LiveHub {
             support.logger().warning("Failed to collect players for live broadcast: " + e.getMessage());
             return;
         }
+        sockets.forEach((id, ctx) -> {
+            try {
+                ctx.send(payload);
+            } catch (Exception e) {
+                sockets.remove(id);
+            }
+        });
+    }
+
+    /** Signals an inventory change; clients filter by player name. */
+    public void broadcastInventory(String playerName) {
+        if (sockets.isEmpty() || playerName == null) {
+            return;
+        }
+        final String payload = support.gson().toJson(Map.of("type", "inventory", "player", playerName));
         sockets.forEach((id, ctx) -> {
             try {
                 ctx.send(payload);
