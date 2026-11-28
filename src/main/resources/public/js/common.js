@@ -8,15 +8,12 @@ export const PAGE_TITLES = {
 };
 
 export const ui = {
-  page: 'text-xl font-semibold tracking-tight',
-  sectionTitle: 'text-sm font-semibold tracking-tight',
   statsGrid: 'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3',
   statCard: 'rounded-lg border p-4',
   statLabel: 'flex items-center justify-between gap-2 text-xs font-medium text-muted',
   statValue: 'stat-value mt-3 text-2xl font-semibold tracking-tight tabular-nums text-ink',
-  statText: 'stat-value mt-3 pr-2 text-base font-semibold leading-snug text-ink [overflow-wrap:anywhere]',
+  statText: 'stat-value mt-3 text-2xl font-semibold leading-tight tracking-tight text-ink [overflow-wrap:anywhere]',
   statSub: 'mt-1 text-xs text-dim',
-  ghost: 'hidden',
   teal: 'border-sky-500/30 bg-sky-500/10',
   green: 'border-emerald-500/30 bg-emerald-500/10',
   amber: 'border-amber-500/30 bg-amber-500/10',
@@ -33,10 +30,7 @@ export const ui = {
   pingWarn: 'border-amber-500/25 bg-amber-500/10 text-amber-300',
   pingBad: 'border-red-500/25 bg-red-500/10 text-red-300',
   empty: 'rounded-lg border border-dashed border-line bg-white/[0.02] p-6 text-center text-sm text-dim',
-  btn: 'inline-flex h-8 items-center gap-2 rounded-md px-3 text-xs font-medium transition-colors',
-  btnPrimary: 'bg-accent text-white hover:bg-accent-dark',
   back: 'mb-4 inline-flex h-8 items-center gap-2 rounded-md border border-line px-3 text-xs font-medium text-dim transition-colors hover:bg-white/5 hover:text-ink',
-  refresh: 'mt-3 text-right text-xs text-muted',
   userCard: 'flex items-center justify-between gap-4 rounded-lg border border-line bg-panel px-4 py-3 transition-colors hover:border-[#3f3f46]',
   badge: 'inline-flex items-center rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium',
   badgeAdmin: 'border-red-500/25 bg-red-500/10 text-red-300',
@@ -47,14 +41,11 @@ export const ui = {
   detailRow: 'flex items-center justify-between gap-4 border-b border-line py-2 text-[13.5px] last:border-b-0',
   detailLabel: 'text-dim',
   detailValue: 'text-right font-medium text-ink',
-  subSection: 'text-xs font-medium uppercase tracking-wider text-muted',
   invRow: 'flex gap-1',
   invSlot: 'relative flex size-[45px] shrink-0 items-center justify-center rounded-sm border border-line bg-raised transition-colors hover:border-white/40',
   invImg: 'h-[62%] w-[62%] object-contain [image-rendering:pixelated]',
   itemCount: 'absolute bottom-0 right-0.5 text-[10px] font-bold text-white [text-shadow:1px_1px_1px_rgba(0,0,0,.85)]',
-  invLabel: 'mb-1 mt-3 text-[9.5px] font-semibold uppercase tracking-wider text-muted',
-  effect: 'mr-1 mt-1 inline-flex items-center rounded-md border border-line bg-white/5 px-1.5 py-0.5 text-[11px] text-dim',
-  muted: 'text-xs text-dim'
+  effect: 'mr-1 mt-1 inline-flex items-center rounded-md border border-line bg-white/5 px-1.5 py-0.5 text-[11px] text-dim'
 };
 
 export function escapeHtml(str) {
