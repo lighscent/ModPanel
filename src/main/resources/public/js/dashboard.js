@@ -22,8 +22,9 @@ function renderStats(d) {
   const rawVersion = d.mcVersion || '';
   const mcStart = rawVersion.indexOf('(MC:');
   const mcEnd = mcStart < 0 ? -1 : rawVersion.indexOf(')', mcStart + 4);
-  const mcVersion = mcEnd > mcStart + 4 ? rawVersion.slice(mcStart + 4, mcEnd).trim() : rawVersion;
-  const implVersion = (mcStart < 0 ? rawVersion : rawVersion.slice(0, mcStart)).trim();
+  const baseVersion = mcEnd > mcStart + 4 ? rawVersion.slice(mcStart + 4, mcEnd).trim() : rawVersion;
+  // "1.21.4-R0.1-SNAPSHOT" -> "1.21.4"; le texte complet reste dans le title.
+  const mcVersion = baseVersion.replace(/-R[\d.]+(-SNAPSHOT)?$/i, '').trim();
 
   const stats = document.getElementById('stats');
   if (!stats) return;
@@ -41,7 +42,7 @@ function renderStats(d) {
       </div>
       <div class="${ui.statCard} ${ui.blue}">
         <div class="${ui.statLabel}">Server<i class="fas fa-server text-[11px] text-violet-300"></i></div>
-        <div class="${ui.statText}" title="${escapeHtml(implVersion)}">${escapeHtml((d.serverName || 'Server') + ': ' + (mcVersion || 'N/A'))}</div>
+        <div class="${ui.statText}" title="${escapeHtml(rawVersion)}">${escapeHtml((d.serverName || 'Server') + ': ' + (mcVersion || 'N/A'))}</div>
         <div class="${ui.statSub}">Version</div>
       </div>
     </div>`;
